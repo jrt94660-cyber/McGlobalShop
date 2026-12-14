@@ -67,6 +67,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         saveResource("messages.yml", false);
         saveResource("sounds.yml", false);
         saveResource("prices.yml", false);
+        upgradeLegacyPricing();
         actionKey = new NamespacedKey(this, "gui_action");
         loadFiles();
         if (!setupEconomy()) {
@@ -86,6 +87,42 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
         if (rsp == null) return false;
         economy = rsp.getProvider(); return economy != null;
+    }
+
+    /** Upgrades old installed price files without silently retaining obsolete bargain prices. */
+    private void upgradeLegacyPricing() {
+        File existingPrices = new File(getDataFolder(), "prices.yml");
+        if (existingPrices.exists()) {
+            YamlConfiguration oldPrices = YamlConfiguration.loadConfiguration(existingPrices);
+            boolean legacy = oldPrices.contains("STONE.base-price")
+                    && (oldPrices.getDouble("STONE.base-price") <= 2.0
+                    || oldPrices.getDouble("DIAMOND.base-price") <= 250.0
+                    || oldPrices.getDouble("NETHERITE_INGOT.base-price") <= 1500.0
+                    || oldPrices.getDouble("IRON_INGOT.base-price") <= 25.0);
+            if (legacy) {
+                try {
+                    File backup = new File(getDataFolder(), "prices.yml.legacy-backup");
+                    java.nio.file.Files.copy(existingPrices.toPath(), backup.toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    try (var in = getResource("prices.yml")) {
+                        if (in == null) throw new IllegalStateException("Bundled prices.yml is missing");
+                        java.nio.file.Files.copy(in, existingPrices.toPath(),
+                                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                    getLogger().warning("Upgraded outdated prices.yml to the survival-rarity price table. Previous file backed up as prices.yml.legacy-backup.");
+                } catch (Exception ex) {
+                    getLogger().severe("Could not upgrade legacy prices.yml: " + ex.getMessage());
+                }
+            }
+        }
+
+        // Existing installations keep their old config.yml when saveDefaultConfig() runs.
+        // Raise only the obsolete fallback; leave all other administrator settings untouched.
+        if (getConfig().getDouble("pricing.default-item-price", 25.0) < 2500.0) {
+            getConfig().set("pricing.default-item-price", 2500.0);
+            saveConfig();
+            getLogger().warning("Raised outdated default-item-price to 2500.0.");
+        }
     }
 
     private void loadFiles() {
