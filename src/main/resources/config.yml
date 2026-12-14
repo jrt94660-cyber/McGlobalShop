@@ -1,36 +1,53 @@
-menu:
-  title: "&8McGlobalShop"
-  rows: 6
-  personal-slots: 45
-  allow-personal-layout: true
-  allow-search: true
-  purchase-quantities: [1, 8, 16, 32, 64]
+# McGlobalShop - independent recreation of GlobalShop's visible features.
 economy:
-  provider: VAULT
+  type: "VAULT"
   currency-symbol: "$"
-pricing:
-  fixed:
-    enabled: true
-  dynamic:
-    enabled: true
-    increase-per-purchase: 2.0
-    decrease-interval-minutes: 30
-    decrease-per-interval: 1.0
-    minimum-multiplier: 0.5
-    maximum-multiplier: 3.0
-storage:
-  type: SQLITE
-  file: quickbuy.db
-purchase:
-  cooldown-milliseconds: 350
-  log-transactions: true
-  refund-on-delivery-failure: true
-messages:
-  prefix: "&8[&bManilaMC&fGlobalShop&8] "
-  no-permission: "&cYou do not have permission."
-  reloaded: "&aConfiguration reloaded."
-  added: "&aAdded &f%item% &ato QuickBuy."
-  removed: "&aRemoved &f%item% &afrom QuickBuy."
-  not-found: "&cThat item is not in the catalogue."
-  insufficient-funds: "&cYou need %cost% but only have %balance%."
-  purchased: "&aPurchased &f%amount%x %item% &afor %cost%."
+  coinsengine:
+    currency: "coins"
+currency-symbol: "$"
+buy-cooldown-ms: 50
+blacklist:
+  enabled: true
+  items:
+    - BEDROCK
+    - BARRIER
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - COMMAND_BLOCK_MINECART
+    - DRAGON_EGG
+    - STRUCTURE_BLOCK
+    - STRUCTURE_VOID
+    - JIGSAW
+    - LIGHT
+    - DEBUG_STICK
+    - END_PORTAL_FRAME
+    - REINFORCED_DEEPSLATE
+    - "*SPAWN_EGG*"
+    - SPAWNER
+    - TRIAL_SPAWNER
+    - "*SPAWNER*"
+    - VAULT
+    - CRAFTER
+    - KNOWLEDGE_BOOK
+    - END_PORTAL
+    - NETHER_PORTAL
+    - END_GATEWAY
+commands:
+  shop:
+    name: shop
+    aliases: [globalshop, gs]
+    subcommands:
+      reload: [reload, rl]
+      economy: [economy, eco, debug]
+slots:
+  default-limit: 7
+  permission-prefix: "globalshop.slots."
+dynamic-pricing:
+  enabled: true
+  price-change-per-trade: 2.0
+  min-price: 1.0
+  max-price: 100000.0
+drop-if-inventory-full: true
+formatting:
+  compact-numbers: true
