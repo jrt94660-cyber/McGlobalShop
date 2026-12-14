@@ -29,3 +29,16 @@ APPLE:
 COOKED_BEEF:
   base-price: 10.0
   current-price: 10.0
+
+# ManilaMC high-value sell-meta materials.
+# These are intentionally priced far above the server's sell values
+# to make Quick Buy purchases prohibitively expensive.
+BAMBOO:
+  base-price: 100000.0
+  current-price: 100000.0
+SEA_PICKLE:
+  base-price: 90000.0
+  current-price: 90000.0
+KELP:
+  base-price: 80000.0
+  current-price: 80000.0
