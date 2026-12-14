@@ -380,8 +380,13 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         openMain(p);
     }
     @EventHandler public void onClick(InventoryClickEvent e) {
-        if(!(e.getWhoClicked() instanceof Player p)||e.getClickedInventory()!=e.getView().getTopInventory())return;
-        String title=plain(e.getView().getTitle()); e.setCancelled(true);
+        if(!(e.getWhoClicked() instanceof Player p))return;
+        String title=plain(e.getView().getTitle());
+        if(!title.equals(plain(mainGui.getString("titel","&7▷ Quick Buy"))) &&
+           !title.equals(plain(selectionGui.getString("titel","&7▷ Select Item"))) &&
+           !title.equals(plain(enchantGui.getString("titel","&7▷ Enchant Equipment")))) return;
+        e.setCancelled(true);
+        if(e.getClickedInventory()!=e.getView().getTopInventory())return;
         UUID id=p.getUniqueId(); ItemStack clicked=e.getCurrentItem(); if(clicked==null||clicked.getType().isAir())return;
         ItemMeta meta=clicked.getItemMeta(); String action=meta==null?null:meta.getPersistentDataContainer().get(actionKey,PersistentDataType.STRING);
         if(title.equals(plain(mainGui.getString("titel","&7▷ Quick Buy")))) {
