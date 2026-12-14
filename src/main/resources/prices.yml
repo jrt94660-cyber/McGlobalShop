@@ -1,0 +1,31 @@
+# Defaults for materials not listed here are 25.0; all material prices can be edited in this file.
+STONE:
+  base-price: 2.0
+  current-price: 2.0
+DIAMOND:
+  base-price: 250.0
+  current-price: 250.0
+DIAMOND_BLOCK:
+  base-price: 2250.0
+  current-price: 2250.0
+NETHERITE_INGOT:
+  base-price: 1500.0
+  current-price: 1500.0
+NETHERITE_BLOCK:
+  base-price: 13500.0
+  current-price: 13500.0
+GOLD_INGOT:
+  base-price: 75.0
+  current-price: 75.0
+IRON_INGOT:
+  base-price: 25.0
+  current-price: 25.0
+EMERALD:
+  base-price: 100.0
+  current-price: 100.0
+APPLE:
+  base-price: 10.0
+  current-price: 10.0
+COOKED_BEEF:
+  base-price: 10.0
+  current-price: 10.0
