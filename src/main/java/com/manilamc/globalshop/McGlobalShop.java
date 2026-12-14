@@ -34,7 +34,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
     private NamespacedKey actionKey;
     private final Map<UUID, Map<Integer, ItemStack>> layouts = new HashMap<>();
     private final Map<UUID, Integer> selectionPage = new HashMap<>(), enchantPage = new HashMap<>();
-    private final Map<UUID, String> selectionSearch = new HashMap<>();
+    private final Map<UUID, String> selectionSearch = new HashMap<>(), mainSearch = new HashMap<>();
     private final Map<UUID, List<Material>> selectionResults = new HashMap<>();
     private final Map<UUID, Map<Enchantment,Integer>> pendingEnchants = new HashMap<>();
     private final Map<UUID, Material> pendingMaterial = new HashMap<>();
@@ -208,11 +208,12 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         int rows=Math.max(2,Math.min(6,mainGui.getInt("rows",6))), size=rows*9;
         Inventory inv=Bukkit.createInventory(null,size,color(mainGui.getString("titel","&7▷ Quick Buy")));
         int limit=slotLimit(p);
+        String mainQuery=mainSearch.getOrDefault(id,"").toLowerCase(Locale.ROOT);
         for(int slot=0;slot<Math.min(45,size-9);slot++) {
             if(slot>=limit) {
                 String path="locked-slot"; inv.setItem(slot,button(mat(mainGui.getString(path+".item"),Material.RED_STAINED_GLASS_PANE),
                     mainGui.getString(path+".titel","&cSLOT LOCKED"),replaceLore(mainGui.getStringList(path+".lore"),Map.of("slot",String.valueOf(slot+1),"permission",getConfig().getString("slots.permission-prefix","globalshop.slots.")+(slot+1))),"locked"));
-            } else if(map.containsKey(slot)) {
+            } else if(map.containsKey(slot) && (mainQuery.isEmpty() || map.get(slot).getType().name().toLowerCase(Locale.ROOT).contains(mainQuery))) {
                 ItemStack it=map.get(slot).clone(); ItemMeta meta=it.getItemMeta();
                 if(meta!=null) {
                     List<String> lore=mainGui.getStringList(deleteMode.getOrDefault(id,false)?"shop-item.delete-mode-lore":"shop-item.lore");
