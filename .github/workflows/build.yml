@@ -1,4 +1,4 @@
-name: Build ManilaMCQuickBuy
+name: Build McGlobalShop
 on:
   push:
     branches: [main]
@@ -20,6 +20,6 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: ManilaMCQuickBuy
-          path: target/manilamc-quickbuy-1.0.0.jar
+          name: McGlobalShop
+          path: target/mcglobalshop-1.0.0.jar
           if-no-files-found: error
