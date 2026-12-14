@@ -1,6 +1,17 @@
 package com.manilamc.globalshop;
 
 import net.milkbowl.vault.economy.Economy;
+import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.dialog.DialogResponseView;
+import io.papermc.paper.connection.PlayerGameConnection;
+import io.papermc.paper.event.player.PlayerCustomClickEvent;
+import io.papermc.paper.registry.data.dialog.ActionButton;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.registry.data.dialog.input.DialogInput;
+import io.papermc.paper.registry.data.dialog.type.DialogType;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.Component;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -13,7 +24,6 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.inventory.*;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -40,9 +50,9 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
     private final Map<UUID, Material> pendingMaterial = new HashMap<>();
     private final Map<UUID, Boolean> deleteMode = new HashMap<>();
     private final Map<UUID, Integer> targetSlot = new HashMap<>();
-    private final Map<UUID, ItemStack> amountItem = new HashMap<>();
     private final Map<UUID, Long> cooldowns = new ConcurrentHashMap<>();
-    private final Map<UUID, String> chatMode = new ConcurrentHashMap<>();
+    private final Map<UUID, ItemStack> pendingShopItems = new HashMap<>();
+    private final Map<UUID, String> searchDialogTarget = new HashMap<>();
     private final Map<Material, Double> basePrices = new EnumMap<>(Material.class);
     private final Map<Material, Double> currentPrices = new EnumMap<>(Material.class);
     private static final Pattern HEX = Pattern.compile("&#([A-Fa-f0-9]{6})");
