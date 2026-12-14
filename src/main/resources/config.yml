@@ -1,5 +1,5 @@
 menu:
-  title: "&8ManilaMC QuickBuy"
+  title: "&8McGlobalShop"
   rows: 6
   personal-slots: 45
   allow-personal-layout: true
@@ -26,7 +26,7 @@ purchase:
   log-transactions: true
   refund-on-delivery-failure: true
 messages:
-  prefix: "&8[&bManilaMC&fQuickBuy&8] "
+  prefix: "&8[&bManilaMC&fGlobalShop&8] "
   no-permission: "&cYou do not have permission."
   reloaded: "&aConfiguration reloaded."
   added: "&aAdded &f%item% &ato QuickBuy."
