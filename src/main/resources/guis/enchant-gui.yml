@@ -1,0 +1,50 @@
+rows: 4
+titel: "&7▷ Enchant Equipment"
+enchantment-pricing:
+  default-price-per-level: 50.0
+  custom-prices-per-level:
+    MENDING: 150.0
+    INFINITY: 100.0
+    SILK_TOUCH: 100.0
+    FORTUNE: 75.0
+    LOOTING: 75.0
+    SHARPNESS: 40.0
+    PROTECTION: 40.0
+    EFFICIENCY: 35.0
+    UNBREAKING: 30.0
+    POWER: 35.0
+    FIRE_ASPECT: 50.0
+    THORNS: 40.0
+    FEATHER_FALLING: 40.0
+    RESPIRATION: 30.0
+    AQUA_AFFINITY: 40.0
+    DEPTH_STRIDER: 40.0
+    SOUL_SPEED: 60.0
+    SWIFT_SNEAK: 70.0
+    WIND_BURST: 120.0
+    DENSITY: 50.0
+    BREACH: 60.0
+book-display:
+  titel: "&#D500F9&l%enchantment% %level%"
+  lore:
+    - "&7Enchantment: %enchantment%"
+    - "&7Level: %level% / %max_level%"
+    - "&7Price per level: %currency%%price_per_level%"
+    - "&7Total cost: %currency%%current_cost%"
+    - "&eLeft-click to cycle level"
+previous-page:
+  enabled: true
+  slot: 27
+  item: RED_STAINED_GLASS_PANE
+cancel:
+  enabled: true
+  slot: 30
+  item: RED_STAINED_GLASS_PANE
+confirm:
+  enabled: true
+  slot: 31
+  item: LIME_STAINED_GLASS_PANE
+next-page:
+  enabled: true
+  slot: 35
+  item: LIME_STAINED_GLASS_PANE
