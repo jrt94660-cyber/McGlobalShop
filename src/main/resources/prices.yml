@@ -1,292 +1,667 @@
-# McGlobalShop Quick Buy prices (per item).
-# Unlisted materials use the configured default price of 50.
-# Prices are deliberately above typical server sell values, but not absurdly high.
+# McGlobalShop Quick Buy prices — solo vanilla survival acquisition scale.
+# Prices are per individual item. Values reflect rarity, travel, combat risk, structure loot,
+# boss requirements, and realistic solo-world grinding. These are purchase prices, not sell payouts.
+# Unknown/unlisted materials intentionally use a high safety fallback in config.yml.
 
-# Building blocks and common materials
+# COMMON — renewable, abundant, obtainable with little risk
 STONE:
-  base-price: 8.0
-  current-price: 8.0
+  base-price: 12.0
+  current-price: 12.0
 COBBLESTONE:
-  base-price: 6.0
-  current-price: 6.0
+  base-price: 8.0
+  current-price: 8.0
 DEEPSLATE:
-  base-price: 10.0
-  current-price: 10.0
+  base-price: 18.0
+  current-price: 18.0
 COBBLED_DEEPSLATE:
-  base-price: 8.0
-  current-price: 8.0
+  base-price: 12.0
+  current-price: 12.0
 DIRT:
-  base-price: 5.0
-  current-price: 5.0
+  base-price: 8.0
+  current-price: 8.0
 GRASS_BLOCK:
-  base-price: 12.0
-  current-price: 12.0
+  base-price: 35.0
+  current-price: 35.0
 SAND:
-  base-price: 8.0
-  current-price: 8.0
+  base-price: 18.0
+  current-price: 18.0
 RED_SAND:
-  base-price: 12.0
-  current-price: 12.0
+  base-price: 35.0
+  current-price: 35.0
 GRAVEL:
-  base-price: 8.0
-  current-price: 8.0
+  base-price: 22.0
+  current-price: 22.0
 CLAY:
-  base-price: 15.0
-  current-price: 15.0
-GLASS:
-  base-price: 15.0
-  current-price: 15.0
-OBSIDIAN:
-  base-price: 100.0
-  current-price: 100.0
-CRYING_OBSIDIAN:
-  base-price: 180.0
-  current-price: 180.0
-GLOWSTONE:
   base-price: 45.0
   current-price: 45.0
-SEA_LANTERN:
-  base-price: 75.0
-  current-price: 75.0
-END_STONE:
-  base-price: 25.0
-  current-price: 25.0
+GLASS:
+  base-price: 35.0
+  current-price: 35.0
 NETHERRACK:
-  base-price: 5.0
-  current-price: 5.0
+  base-price: 8.0
+  current-price: 8.0
 BASALT:
-  base-price: 12.0
-  current-price: 12.0
+  base-price: 22.0
+  current-price: 22.0
 BLACKSTONE:
-  base-price: 15.0
-  current-price: 15.0
-
-# Wood and plant materials
-OAK_LOG:
+  base-price: 35.0
+  current-price: 35.0
+ANDESITE:
   base-price: 18.0
   current-price: 18.0
-SPRUCE_LOG:
+DIORITE:
   base-price: 18.0
   current-price: 18.0
-BIRCH_LOG:
+GRANITE:
   base-price: 18.0
   current-price: 18.0
-JUNGLE_LOG:
-  base-price: 22.0
-  current-price: 22.0
-ACACIA_LOG:
-  base-price: 18.0
-  current-price: 18.0
-DARK_OAK_LOG:
-  base-price: 22.0
-  current-price: 22.0
-MANGROVE_LOG:
+TUFF:
   base-price: 25.0
   current-price: 25.0
-CHERRY_LOG:
+CALCITE:
+  base-price: 35.0
+  current-price: 35.0
+DRIPSTONE_BLOCK:
   base-price: 28.0
   current-price: 28.0
-BAMBOO_BLOCK:
+OAK_LOG:
   base-price: 35.0
   current-price: 35.0
-BAMBOO:
-  base-price: 3000.0
-  current-price: 3000.0
-SUGAR_CANE:
-  base-price: 75.0
-  current-price: 75.0
-CACTUS:
-  base-price: 60.0
-  current-price: 60.0
-PUMPKIN:
+SPRUCE_LOG:
   base-price: 35.0
   current-price: 35.0
-MELON:
-  base-price: 30.0
-  current-price: 30.0
-WHEAT:
-  base-price: 25.0
-  current-price: 25.0
-CARROT:
-  base-price: 25.0
-  current-price: 25.0
-POTATO:
-  base-price: 25.0
-  current-price: 25.0
-BEETROOT:
-  base-price: 20.0
-  current-price: 20.0
-COCOA_BEANS:
+BIRCH_LOG:
   base-price: 35.0
   current-price: 35.0
-KELP:
-  base-price: 1250.0
-  current-price: 1250.0
-DRIED_KELP:
-  base-price: 1500.0
-  current-price: 1500.0
-SEA_PICKLE:
-  base-price: 1650.0
-  current-price: 1650.0
-LILY_PAD:
-  base-price: 35.0
-  current-price: 35.0
-VINE:
-  base-price: 20.0
-  current-price: 20.0
-
-# Ores and minerals
-COAL:
-  base-price: 35.0
-  current-price: 35.0
-CHARCOAL:
-  base-price: 30.0
-  current-price: 30.0
-RAW_IRON:
-  base-price: 75.0
-  current-price: 75.0
-IRON_INGOT:
-  base-price: 100.0
-  current-price: 100.0
-IRON_BLOCK:
-  base-price: 900.0
-  current-price: 900.0
-RAW_GOLD:
-  base-price: 120.0
-  current-price: 120.0
-GOLD_INGOT:
-  base-price: 160.0
-  current-price: 160.0
-GOLD_BLOCK:
-  base-price: 1440.0
-  current-price: 1440.0
-RAW_COPPER:
-  base-price: 45.0
-  current-price: 45.0
-COPPER_INGOT:
+JUNGLE_LOG:
   base-price: 55.0
   current-price: 55.0
-COPPER_BLOCK:
-  base-price: 495.0
-  current-price: 495.0
-LAPIS_LAZULI:
+ACACIA_LOG:
+  base-price: 35.0
+  current-price: 35.0
+DARK_OAK_LOG:
+  base-price: 55.0
+  current-price: 55.0
+MANGROVE_LOG:
+  base-price: 65.0
+  current-price: 65.0
+CHERRY_LOG:
   base-price: 70.0
   current-price: 70.0
-REDSTONE:
-  base-price: 45.0
-  current-price: 45.0
-EMERALD:
-  base-price: 300.0
-  current-price: 300.0
-EMERALD_BLOCK:
-  base-price: 2700.0
-  current-price: 2700.0
-DIAMOND:
-  base-price: 750.0
-  current-price: 750.0
-DIAMOND_BLOCK:
-  base-price: 6750.0
-  current-price: 6750.0
-NETHERITE_SCRAP:
-  base-price: 1800.0
-  current-price: 1800.0
-NETHERITE_INGOT:
-  base-price: 6500.0
-  current-price: 6500.0
-NETHERITE_BLOCK:
-  base-price: 58500.0
-  current-price: 58500.0
-AMETHYST_SHARD:
-  base-price: 85.0
-  current-price: 85.0
-QUARTZ:
-  base-price: 55.0
-  current-price: 55.0
-PRISMARINE_SHARD:
-  base-price: 90.0
-  current-price: 90.0
-PRISMARINE_CRYSTALS:
-  base-price: 110.0
-  current-price: 110.0
-
-# Mob drops and rare resources
-ROTTEN_FLESH:
-  base-price: 12.0
-  current-price: 12.0
-BONE:
-  base-price: 18.0
-  current-price: 18.0
-STRING:
-  base-price: 20.0
-  current-price: 20.0
-GUNPOWDER:
-  base-price: 85.0
-  current-price: 85.0
-ENDER_PEARL:
-  base-price: 150.0
-  current-price: 150.0
-BLAZE_ROD:
-  base-price: 220.0
-  current-price: 220.0
-GHAST_TEAR:
-  base-price: 400.0
-  current-price: 400.0
-SLIME_BALL:
-  base-price: 90.0
-  current-price: 90.0
-MAGMA_CREAM:
-  base-price: 110.0
-  current-price: 110.0
-PHANTOM_MEMBRANE:
+CRIMSON_STEM:
+  base-price: 75.0
+  current-price: 75.0
+WARPED_STEM:
+  base-price: 75.0
+  current-price: 75.0
+BAMBOO:
+  base-price: 450.0
+  current-price: 450.0
+BAMBOO_BLOCK:
+  base-price: 900.0
+  current-price: 900.0
+SUGAR_CANE:
   base-price: 180.0
   current-price: 180.0
-SHULKER_SHELL:
-  base-price: 1200.0
-  current-price: 1200.0
-TOTEM_OF_UNDYING:
-  base-price: 3500.0
-  current-price: 3500.0
-ELYTRA:
-  base-price: 15000.0
-  current-price: 15000.0
-NETHER_STAR:
-  base-price: 25000.0
-  current-price: 25000.0
-HEART_OF_THE_SEA:
-  base-price: 3000.0
-  current-price: 3000.0
-NAUTILUS_SHELL:
+CACTUS:
+  base-price: 150.0
+  current-price: 150.0
+WHEAT:
+  base-price: 90.0
+  current-price: 90.0
+CARROT:
+  base-price: 90.0
+  current-price: 90.0
+POTATO:
+  base-price: 90.0
+  current-price: 90.0
+BEETROOT:
+  base-price: 75.0
+  current-price: 75.0
+PUMPKIN:
+  base-price: 120.0
+  current-price: 120.0
+MELON:
+  base-price: 100.0
+  current-price: 100.0
+APPLE:
+  base-price: 75.0
+  current-price: 75.0
+COCOA_BEANS:
+  base-price: 110.0
+  current-price: 110.0
+KELP:
+  base-price: 300.0
+  current-price: 300.0
+DRIED_KELP:
+  base-price: 380.0
+  current-price: 380.0
+SEA_PICKLE:
+  base-price: 550.0
+  current-price: 550.0
+LILY_PAD:
+  base-price: 90.0
+  current-price: 90.0
+VINE:
+  base-price: 55.0
+  current-price: 55.0
+OAK_SAPLING:
+  base-price: 55.0
+  current-price: 55.0
+SPRUCE_SAPLING:
+  base-price: 55.0
+  current-price: 55.0
+BIRCH_SAPLING:
+  base-price: 55.0
+  current-price: 55.0
+TORCH:
+  base-price: 25.0
+  current-price: 25.0
+COAL:
+  base-price: 120.0
+  current-price: 120.0
+CHARCOAL:
+  base-price: 100.0
+  current-price: 100.0
+RAW_COPPER:
+  base-price: 180.0
+  current-price: 180.0
+COPPER_INGOT:
+  base-price: 220.0
+  current-price: 220.0
+RAW_IRON:
+  base-price: 280.0
+  current-price: 280.0
+IRON_INGOT:
+  base-price: 420.0
+  current-price: 420.0
+RAW_GOLD:
+  base-price: 450.0
+  current-price: 450.0
+GOLD_INGOT:
+  base-price: 650.0
+  current-price: 650.0
+REDSTONE:
+  base-price: 160.0
+  current-price: 160.0
+LAPIS_LAZULI:
+  base-price: 220.0
+  current-price: 220.0
+QUARTZ:
+  base-price: 240.0
+  current-price: 240.0
+ROTTEN_FLESH:
+  base-price: 45.0
+  current-price: 45.0
+BONE:
+  base-price: 75.0
+  current-price: 75.0
+STRING:
+  base-price: 90.0
+  current-price: 90.0
+FEATHER:
+  base-price: 65.0
+  current-price: 65.0
+LEATHER:
+  base-price: 180.0
+  current-price: 180.0
+BEEF:
+  base-price: 120.0
+  current-price: 120.0
+PORKCHOP:
+  base-price: 120.0
+  current-price: 120.0
+CHICKEN:
+  base-price: 100.0
+  current-price: 100.0
+MUTTON:
+  base-price: 110.0
+  current-price: 110.0
+RABBIT:
+  base-price: 140.0
+  current-price: 140.0
+COD:
+  base-price: 100.0
+  current-price: 100.0
+SALMON:
+  base-price: 140.0
+  current-price: 140.0
+BREAD:
+  base-price: 110.0
+  current-price: 110.0
+COOKED_BEEF:
+  base-price: 180.0
+  current-price: 180.0
+COOKED_PORKCHOP:
+  base-price: 180.0
+  current-price: 180.0
+COOKED_CHICKEN:
+  base-price: 150.0
+  current-price: 150.0
+BAKED_POTATO:
+  base-price: 130.0
+  current-price: 130.0
+EGG:
+  base-price: 65.0
+  current-price: 65.0
+HONEY_BOTTLE:
+  base-price: 240.0
+  current-price: 240.0
+SLIME_BALL:
+  base-price: 450.0
+  current-price: 450.0
+GUNPOWDER:
   base-price: 500.0
   current-price: 500.0
 
-# Food and farming products
-APPLE:
-  base-price: 18.0
-  current-price: 18.0
-GOLDEN_APPLE:
+# UNCOMMON — requires specific biomes, tools, moderate combat, or processing
+OBSIDIAN:
+  base-price: 650.0
+  current-price: 650.0
+CRYING_OBSIDIAN:
+  base-price: 1400.0
+  current-price: 1400.0
+GLOWSTONE:
+  base-price: 450.0
+  current-price: 450.0
+SEA_LANTERN:
+  base-price: 1600.0
+  current-price: 1600.0
+END_STONE:
+  base-price: 350.0
+  current-price: 350.0
+PRISMARINE:
+  base-price: 850.0
+  current-price: 850.0
+PRISMARINE_BRICKS:
+  base-price: 1200.0
+  current-price: 1200.0
+DARK_PRISMARINE:
+  base-price: 1600.0
+  current-price: 1600.0
+PRISMARINE_SHARD:
+  base-price: 420.0
+  current-price: 420.0
+PRISMARINE_CRYSTALS:
+  base-price: 600.0
+  current-price: 600.0
+AMETHYST_SHARD:
+  base-price: 500.0
+  current-price: 500.0
+POINTED_DRIPSTONE:
+  base-price: 160.0
+  current-price: 160.0
+HONEYCOMB:
+  base-price: 350.0
+  current-price: 350.0
+NAUTILUS_SHELL:
+  base-price: 1800.0
+  current-price: 1800.0
+INK_SAC:
+  base-price: 180.0
+  current-price: 180.0
+GLOW_INK_SAC:
+  base-price: 600.0
+  current-price: 600.0
+PHANTOM_MEMBRANE:
+  base-price: 900.0
+  current-price: 900.0
+ENDER_PEARL:
+  base-price: 1200.0
+  current-price: 1200.0
+MAGMA_CREAM:
+  base-price: 700.0
+  current-price: 700.0
+BLAZE_ROD:
+  base-price: 1800.0
+  current-price: 1800.0
+BLAZE_POWDER:
+  base-price: 1000.0
+  current-price: 1000.0
+GHAST_TEAR:
+  base-price: 2600.0
+  current-price: 2600.0
+SHROOMLIGHT:
+  base-price: 850.0
+  current-price: 850.0
+WEEPING_VINES:
+  base-price: 250.0
+  current-price: 250.0
+TWISTING_VINES:
+  base-price: 250.0
+  current-price: 250.0
+NETHER_WART:
   base-price: 550.0
   current-price: 550.0
+CHORUS_FRUIT:
+  base-price: 500.0
+  current-price: 500.0
+POPPED_CHORUS_FRUIT:
+  base-price: 750.0
+  current-price: 750.0
+DRAGON_BREATH:
+  base-price: 3500.0
+  current-price: 3500.0
+GOLDEN_APPLE:
+  base-price: 2400.0
+  current-price: 2400.0
+GOLDEN_CARROT:
+  base-price: 650.0
+  current-price: 650.0
+ENCHANTED_BOOK:
+  base-price: 1800.0
+  current-price: 1800.0
+EXPERIENCE_BOTTLE:
+  base-price: 1200.0
+  current-price: 1200.0
+IRON_BLOCK:
+  base-price: 3800.0
+  current-price: 3800.0
+GOLD_BLOCK:
+  base-price: 5800.0
+  current-price: 5800.0
+COPPER_BLOCK:
+  base-price: 1900.0
+  current-price: 1900.0
+EMERALD:
+  base-price: 1600.0
+  current-price: 1600.0
+EMERALD_BLOCK:
+  base-price: 14500.0
+  current-price: 14500.0
+DIAMOND:
+  base-price: 4500.0
+  current-price: 4500.0
+DIAMOND_BLOCK:
+  base-price: 40500.0
+  current-price: 40500.0
+HEART_OF_THE_SEA:
+  base-price: 9000.0
+  current-price: 9000.0
+CONDUIT:
+  base-price: 16000.0
+  current-price: 16000.0
+TRIDENT:
+  base-price: 18000.0
+  current-price: 18000.0
+TURTLE_SCUTE:
+  base-price: 1200.0
+  current-price: 1200.0
+TURTLE_EGG:
+  base-price: 900.0
+  current-price: 900.0
+FROG_LIGHT:
+  base-price: 1100.0
+  current-price: 1100.0
+FROGSPAWN:
+  base-price: 600.0
+  current-price: 600.0
+SHIELD:
+  base-price: 900.0
+  current-price: 900.0
+CROSSBOW:
+  base-price: 1400.0
+  current-price: 1400.0
 ENCHANTED_GOLDEN_APPLE:
+  base-price: 22000.0
+  current-price: 22000.0
+
+# RARE — structure loot, uncommon mob drops, dangerous exploration, or substantial grinding
+SHULKER_SHELL:
+  base-price: 6500.0
+  current-price: 6500.0
+SHULKER_BOX:
+  base-price: 15000.0
+  current-price: 15000.0
+TOTEM_OF_UNDYING:
+  base-price: 12500.0
+  current-price: 12500.0
+ELYTRA:
+  base-price: 45000.0
+  current-price: 45000.0
+NETHERITE_SCRAP:
+  base-price: 9000.0
+  current-price: 9000.0
+NETHERITE_INGOT:
+  base-price: 36000.0
+  current-price: 36000.0
+NETHERITE_BLOCK:
+  base-price: 324000.0
+  current-price: 324000.0
+ANCIENT_DEBRIS:
+  base-price: 8500.0
+  current-price: 8500.0
+WITHER_SKELETON_SKULL:
+  base-price: 9000.0
+  current-price: 9000.0
+SKELETON_SKULL:
+  base-price: 1800.0
+  current-price: 1800.0
+CREEPER_HEAD:
+  base-price: 2500.0
+  current-price: 2500.0
+ZOMBIE_HEAD:
+  base-price: 1800.0
+  current-price: 1800.0
+PIGLIN_HEAD:
+  base-price: 3500.0
+  current-price: 3500.0
+MUSIC_DISC_PIGSTEP:
+  base-price: 14000.0
+  current-price: 14000.0
+MUSIC_DISC_OTHERSIDE:
+  base-price: 11000.0
+  current-price: 11000.0
+MUSIC_DISC_RELIC:
+  base-price: 18000.0
+  current-price: 18000.0
+MUSIC_DISC_CREATOR:
+  base-price: 16000.0
+  current-price: 16000.0
+MUSIC_DISC_CREATOR_MUSIC_BOX:
+  base-price: 18000.0
+  current-price: 18000.0
+MUSIC_DISC_5:
   base-price: 12000.0
   current-price: 12000.0
-COOKED_BEEF:
-  base-price: 35.0
-  current-price: 35.0
-COOKED_PORKCHOP:
-  base-price: 35.0
-  current-price: 35.0
-COOKED_CHICKEN:
-  base-price: 28.0
-  current-price: 28.0
-BREAD:
-  base-price: 22.0
-  current-price: 22.0
-BAKED_POTATO:
-  base-price: 25.0
-  current-price: 25.0
-GOLDEN_CARROT:
-  base-price: 125.0
-  current-price: 125.0
-HONEY_BOTTLE:
-  base-price: 75.0
-  current-price: 75.0
+MUSIC_DISC_11:
+  base-price: 9000.0
+  current-price: 9000.0
+MUSIC_DISC_13:
+  base-price: 1200.0
+  current-price: 1200.0
+MUSIC_DISC_CAT:
+  base-price: 1200.0
+  current-price: 1200.0
+MUSIC_DISC_BLOCKS:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_CHIRP:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_FAR:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_MALL:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_MELLOHI:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_STAL:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_STRAD:
+  base-price: 1400.0
+  current-price: 1400.0
+MUSIC_DISC_WAIT:
+  base-price: 1600.0
+  current-price: 1600.0
+MUSIC_DISC_WARD:
+  base-price: 1600.0
+  current-price: 1600.0
+SNIFFER_EGG:
+  base-price: 12000.0
+  current-price: 12000.0
+SNIFFER_SPAWN_EGG:
+  base-price: 50000.0
+  current-price: 50000.0
+PITCHER_PLANT:
+  base-price: 1800.0
+  current-price: 1800.0
+TORCHFLOWER:
+  base-price: 1400.0
+  current-price: 1400.0
+ECHO_SHARD:
+  base-price: 8000.0
+  current-price: 8000.0
+RECOVERY_COMPASS:
+  base-price: 14000.0
+  current-price: 14000.0
+GOAT_HORN:
+  base-price: 3500.0
+  current-price: 3500.0
+OMINOUS_BOTTLE:
+  base-price: 5000.0
+  current-price: 5000.0
+TRIAL_KEY:
+  base-price: 4500.0
+  current-price: 4500.0
+OMINOUS_TRIAL_KEY:
+  base-price: 12000.0
+  current-price: 12000.0
+BREEZE_ROD:
+  base-price: 3500.0
+  current-price: 3500.0
+WIND_CHARGE:
+  base-price: 900.0
+  current-price: 900.0
+HEAVY_CORE:
+  base-price: 45000.0
+  current-price: 45000.0
+MACE:
+  base-price: 65000.0
+  current-price: 65000.0
+FLOW_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 22000.0
+  current-price: 22000.0
+SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 40000.0
+  current-price: 40000.0
+WARD_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 30000.0
+  current-price: 30000.0
+SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 22000.0
+  current-price: 22000.0
+EYE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+VEX_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 22000.0
+  current-price: 22000.0
+TIDE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+WILD_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 12000.0
+  current-price: 12000.0
+DUNE_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 14000.0
+  current-price: 14000.0
+COAST_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 12000.0
+  current-price: 12000.0
+SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+RIB_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 16000.0
+  current-price: 16000.0
+WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+RAISER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+HOST_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 18000.0
+  current-price: 18000.0
+
+# EXTREMELY RARE — boss rewards, one-off loot, or high-risk endgame acquisition
+NETHER_STAR:
+  base-price: 85000.0
+  current-price: 85000.0
+BEACON:
+  base-price: 120000.0
+  current-price: 120000.0
+DRAGON_EGG:
+  base-price: 250000.0
+  current-price: 250000.0
+DRAGON_HEAD:
+  base-price: 45000.0
+  current-price: 45000.0
+ELYTRA:
+  base-price: 45000.0
+  current-price: 45000.0
+ENCHANTED_GOLDEN_APPLE:
+  base-price: 22000.0
+  current-price: 22000.0
+TOTEM_OF_UNDYING:
+  base-price: 12500.0
+  current-price: 12500.0
+HEAVY_CORE:
+  base-price: 45000.0
+  current-price: 45000.0
+HEART_OF_THE_SEA:
+  base-price: 9000.0
+  current-price: 9000.0
+NETHERITE_UPGRADE_SMITHING_TEMPLATE:
+  base-price: 65000.0
+  current-price: 65000.0
+BOLT_ARMOR_TRIM_SMITHING_TEMPLATE:
+  base-price: 30000.0
+  current-price: 30000.0
+FLOW_BANNER_PATTERN:
+  base-price: 18000.0
+  current-price: 18000.0
+GUSTER_BANNER_PATTERN:
+  base-price: 18000.0
+  current-price: 18000.0
+PIGLIN_BANNER_PATTERN:
+  base-price: 10000.0
+  current-price: 10000.0
+SKULL_BANNER_PATTERN:
+  base-price: 9000.0
+  current-price: 9000.0
+FLOWER_BANNER_PATTERN:
+  base-price: 7000.0
+  current-price: 7000.0
+CREEPER_BANNER_PATTERN:
+  base-price: 9000.0
+  current-price: 9000.0
+MOJANG_BANNER_PATTERN:
+  base-price: 65000.0
+  current-price: 65000.0
+GLOBE_BANNER_PATTERN:
+  base-price: 18000.0
+  current-price: 18000.0
+SNOUT_BANNER_PATTERN:
+  base-price: 12000.0
+  current-price: 12000.0
+WAYFINDER_BANNER_PATTERN:
+  base-price: 12000.0
+  current-price: 12000.0
+RAISER_BANNER_PATTERN:
+  base-price: 12000.0
+  current-price: 12000.0
+SHAPER_BANNER_PATTERN:
+  base-price: 12000.0
+  current-price: 12000.0
+HOST_BANNER_PATTERN:
+  base-price: 12000.0
+  current-price: 12000.0
+
