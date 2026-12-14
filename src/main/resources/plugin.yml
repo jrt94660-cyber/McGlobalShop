@@ -1,23 +1,28 @@
 name: McGlobalShop
 version: 1.0.0
-main: com.manilamc.quickbuy.McGlobalShop
+main: com.manilamc.globalshop.McGlobalShop
 api-version: '1.21'
-author: ManilaMC
+folia-supported: false
 depend: [Vault]
-softdepend: [floodgate]
 commands:
-  quickbuy:
-    description: Open and manage ManilaMC QuickBuy
-    aliases: [qb]
-    usage: /quickbuy [edit|add|remove|price|dynamic|reload|history]
   shop:
-    description: Open ManilaMC QuickBuy
+    description: Opens the McGlobalShop personal shop GUI
+    aliases: [globalshop, gs]
+    usage: /shop [reload|economy]
 permissions:
-  mcglobalshop.use:
+  globalshop.admin:
+    default: op
+  globalshop.bypass:
+    default: op
+  globalshop.slots.7:
     default: true
-  mcglobalshop.admin:
-    default: op
-  mcglobalshop.editor:
-    default: op
-  mcglobalshop.bypass:
-    default: op
+  globalshop.slots.14:
+    default: false
+  globalshop.slots.21:
+    default: false
+  globalshop.slots.28:
+    default: false
+  globalshop.slots.36:
+    default: false
+  globalshop.slots.45:
+    default: false
