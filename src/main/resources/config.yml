@@ -43,6 +43,8 @@ commands:
 slots:
   default-limit: 7
   permission-prefix: "globalshop.slots."
+pricing:
+  default-item-price: 50.0
 dynamic-pricing:
   enabled: true
   price-change-per-trade: 2.0
