@@ -44,12 +44,14 @@ slots:
   default-limit: 7
   permission-prefix: "globalshop.slots."
 pricing:
-  default-item-price: 50.0
+  # Safety fallback: unlisted/new vanilla items should never be bargain-priced.
+  # Add an explicit entry in prices.yml to give each item its correct rarity price.
+  default-item-price: 2500.0
 dynamic-pricing:
   enabled: true
   price-change-per-trade: 2.0
   min-price: 1.0
-  max-price: 100000.0
+  max-price: 1000000.0
 drop-if-inventory-full: true
 formatting:
   compact-numbers: true
