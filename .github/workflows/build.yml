@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: maven
       - name: Build plugin
         run: mvn -B clean package
@@ -21,5 +21,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: McGlobalShop
-          path: target/McGlobalShop-1.1.0.jar
+          path: target/McGlobalShop-1.2.0.jar
           if-no-files-found: error
