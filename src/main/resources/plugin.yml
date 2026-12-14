@@ -26,3 +26,4 @@ permissions:
     default: false
   globalshop.slots.45:
     default: false
+# Release metadata: 1.2.0
