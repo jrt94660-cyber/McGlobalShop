@@ -360,7 +360,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         Dialog dialog = Dialog.create(builder -> builder.empty()
             .base(DialogBase.builder(Component.text("Set shop item amount"))
                 .body(List.of(
-                    io.papermc.paper.registry.data.dialog.body.DialogBody.item(item.clone()),
+                    io.papermc.paper.registry.data.dialog.body.DialogBody.item(item.clone()).build(),
                     io.papermc.paper.registry.data.dialog.body.DialogBody.plainMessage(
                         Component.text("Choose how many this Quick Buy button purchases each time. Maximum: " + item.getMaxStackSize()))
                 ))
