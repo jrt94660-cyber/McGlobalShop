@@ -1,0 +1,78 @@
+rows: 6
+titel: "&7▷ Quick Buy"
+locked-slot:
+  item: RED_STAINED_GLASS_PANE
+  titel: "&#FF0000&lSLOT LOCKED"
+  lore:
+    - "&7[ʟᴏᴄᴋᴇᴅ&7]"
+    - ""
+    - "&#FF0000Information:"
+    - "&#FF0000| &fSlot &#EAFF1D#%slot% &fis locked."
+    - "&#FF0000| &fRequires: &#00ADFC%permission%"
+empty-slot:
+  item: GRAY_STAINED_GLASS_PANE
+  titel: "&#78909C&lEMPTY SLOT"
+  lore:
+    - "&7[sʟᴏᴛ&7]"
+    - ""
+    - "&#78909CInformation:"
+    - "&#78909C| &fSlot &#EAFF1D#%slot%"
+    - "&7Click to assign an item here."
+shop-item:
+  name: "&#00ADFC%item%"
+  lore:
+    - "&7[ɪᴛᴇᴍ&7]"
+    - ""
+    - "&#00ADFCOrder Details:"
+    - "&#00ADFC| &fAmount: &#EAFF1D%amount%x"
+    - "&#00ADFC| &fBase Price: &#00ADFC%currency%%unit_base_price%"
+    - "&#00ADFC| &fEnchant Price: &#00ADFC%currency%%unit_enchant_price%"
+    - "&#00ADFC| &fTotal Price: &#aaff00&l%currency%%total_price%"
+    - ""
+    - "&#EEC619▷ &l&nCLICK&r &#EEC619to purchase"
+  delete-mode-lore:
+    - "&cDELETE MODE ACTIVE!"
+    - "&7Click to remove this item."
+previous-page:
+  enabled: true
+  titel: "&#FF0000&lPREVIOUS PAGE"
+  slot: 45
+  item: RED_STAINED_GLASS_PANE
+  lore: ["&7Previous page"]
+sort:
+  enabled: true
+  titel: "&#00ADFC&lSORT ITEMS"
+  slot: 47
+  item: HOPPER
+  lore: ["&7Sort items alphabetically."]
+auction-house:
+  enabled: true
+  titel: "&#FF00E5&lAUCTION HOUSE"
+  slot: 48
+  item: ENDER_CHEST
+  command: ah
+  lore: ["&7Open the auction house."]
+refresh:
+  enabled: true
+  titel: "&#00B0FF&lREFRESH SHOP"
+  slot: 49
+  item: ANVIL
+  lore: ["&7Refresh the shop."]
+search:
+  enabled: true
+  titel: "&#FF9832&lSEARCH ITEMS"
+  slot: 50
+  item: OAK_SIGN
+  lore: ["&7Current Filter: %query%","&eLeft-click to search","&eRight-click to reset"]
+next-page:
+  enabled: true
+  titel: "&#aeff03&lNEXT PAGE"
+  slot: 52
+  item: LIME_STAINED_GLASS_PANE
+  lore: ["&7Next page"]
+delete-mode:
+  enabled: true
+  titel: "&#FF0000&lTOGGLE DELETE MODE"
+  slot: 53
+  item: STICK
+  lore: ["&7Toggle item removal mode."]
