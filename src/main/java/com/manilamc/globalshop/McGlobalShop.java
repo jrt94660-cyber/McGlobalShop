@@ -335,24 +335,94 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
     private Enchantment findEnchant(String key) {
         try { return Registry.ENCHANTMENT.get(NamespacedKey.minecraft(key.toLowerCase(Locale.ROOT))); } catch(Exception e){return null;}
     }
-    private void prompt(Player p,String mode,String text) {
-        chatMode.put(p.getUniqueId(),mode); p.closeInventory(); p.sendMessage(color(text));
+    private void openSearchDialog(Player player, boolean mainShop) {
+        String title = mainShop ? "Search your Quick Buy" : "Search items";
+        Dialog dialog = Dialog.create(builder -> builder.empty()
+            .base(DialogBase.builder(Component.text(title))
+                .body(List.of(io.papermc.paper.registry.data.dialog.body.DialogBody.plainMessage(
+                    Component.text("Enter an item name. The shop list will be filtered."))))
+                .inputs(List.of(DialogInput.text("query", 300, Component.text("Item name"), true, "", 64, null)))
+                .canCloseWithEscape(true)
+                .build())
+            .type(DialogType.confirmation(
+                ActionButton.create(Component.text("Search"), Component.text("Apply this search"), 150,
+                    DialogAction.customClick(Key.key("mcglobalshop:search"), null)),
+                ActionButton.create(Component.text("Cancel"), Component.text("Close without changing the search"), 150, null)
+            ))
+        );
+        searchDialogTarget.put(player.getUniqueId(), mainShop ? "main" : "selection");
+        player.showDialog(dialog);
     }
-    @EventHandler public void onChat(AsyncPlayerChatEvent e) {
-        UUID id=e.getPlayer().getUniqueId(); String mode=chatMode.remove(id); if(mode==null)return;
-        e.setCancelled(true); String input=e.getMessage().trim();
-        Bukkit.getScheduler().runTask(this,()->{
-            Player p=Bukkit.getPlayer(id); if(p==null)return;
-            if(input.equalsIgnoreCase("cancel")) { openMain(p); return; }
-            if(mode.equals("search-main")) { mainSearch.put(id,input); openMain(p); }
-            else if(mode.equals("search-select")) { selectionSearch.put(id,input); selectionPage.put(id,0); renderSelection(p); }
-            else if(mode.equals("amount")) {
-                ItemStack item=amountItem.get(id); if(item==null){openMain(p);return;}
-                try { int amount=Integer.parseInt(input); if(amount<1||amount>64)throw new NumberFormatException(); item.setAmount(amount); purchase(p,item); }
-                catch(NumberFormatException ex){msg(p,"invalid-amount",Map.of("max","64"));openMain(p);}
+
+    private void openQuantityDialog(Player player, ItemStack item) {
+        UUID id = player.getUniqueId();
+        pendingShopItems.put(id, item.clone());
+        Dialog dialog = Dialog.create(builder -> builder.empty()
+            .base(DialogBase.builder(Component.text("Set shop item amount"))
+                .body(List.of(
+                    io.papermc.paper.registry.data.dialog.body.DialogBody.item(item.clone()),
+                    io.papermc.paper.registry.data.dialog.body.DialogBody.plainMessage(
+                        Component.text("Choose how many this Quick Buy button purchases each time. Maximum: " + item.getMaxStackSize()))
+                ))
+                .inputs(List.of(DialogInput.text("amount", 220, Component.text("Amount (1-" + item.getMaxStackSize() + ")"), true, String.valueOf(item.getAmount()), 3, null)))
+                .canCloseWithEscape(true)
+                .build())
+            .type(DialogType.confirmation(
+                ActionButton.create(Component.text("Save to Quick Buy"), Component.text("Save item and purchase amount"), 180,
+                    DialogAction.customClick(Key.key("mcglobalshop:save_amount"), null)),
+                ActionButton.create(Component.text("Cancel"), Component.text("Do not add this item"), 120, null)
+            ))
+        );
+        player.showDialog(dialog);
+    }
+
+    @EventHandler
+    public void onDialogClick(PlayerCustomClickEvent event) {
+        if (!(event.getCommonConnection() instanceof PlayerGameConnection connection)) return;
+        Player player = connection.getPlayer();
+        if (player == null) return;
+        Key action = event.getIdentifier();
+        DialogResponseView response = event.getDialogResponseView();
+        if (response == null) return;
+
+        if (action.equals(Key.key("mcglobalshop:search"))) {
+            String query = response.getText("query");
+            if (query == null) query = "";
+            String target = searchDialogTarget.remove(player.getUniqueId());
+            if ("main".equals(target)) {
+                mainSearch.put(player.getUniqueId(), query.trim());
+                openMain(player);
+            } else if ("selection".equals(target)) {
+                selectionSearch.put(player.getUniqueId(), query.trim());
+                selectionPage.put(player.getUniqueId(), 0);
+                renderSelection(player);
             }
-        });
+            return;
+        }
+
+        if (action.equals(Key.key("mcglobalshop:save_amount"))) {
+            UUID id = player.getUniqueId();
+            ItemStack item = pendingShopItems.remove(id);
+            if (item == null) return;
+            String raw = response.getText("amount");
+            int amount;
+            try {
+                amount = Integer.parseInt(raw == null ? "" : raw.trim());
+            } catch (NumberFormatException ex) {
+                player.sendMessage(color("&cEnter a whole-number amount."));
+                openQuantityDialog(player, item);
+                return;
+            }
+            if (amount < 1 || amount > item.getMaxStackSize()) {
+                player.sendMessage(color("&cAmount must be between 1 and " + item.getMaxStackSize() + "."));
+                openQuantityDialog(player, item);
+                return;
+            }
+            item.setAmount(amount);
+            finalizeSelectedItem(player, item);
+        }
     }
+
     private boolean canFit(Player p, ItemStack item) {
         int remaining=item.getAmount();
         for(ItemStack stack:p.getInventory().getStorageContents()) {
