@@ -359,11 +359,6 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         double unit=unitPrice(item), total=unit*item.getAmount();
         if(!Double.isFinite(total)||total<0)return;
         if(economy.getBalance(p)<total) { msg(p,"insufficient-funds",Map.of("currency",currency(),"price",money(total))); return; }
-        Map<Integer,ItemStack> overflow=p.getInventory().addItem(deliver);
-        if(!overflow.isEmpty()) {
-            for(ItemStack left:overflow.values()) p.getWorld().dropItemNaturally(p.getLocation(),left);
-            if(!getConfig().getBoolean("drop-if-inventory-full",true)) { p.sendMessage(color("&cYour inventory is full.")); return; }
-        }
         ItemStack deliver=item.clone();
         boolean allowDrop=getConfig().getBoolean("drop-if-inventory-full",true);
         if(!allowDrop && !canFit(p,deliver)) { msg(p,"inventory-full",Map.of()); return; }
