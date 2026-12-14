@@ -1,0 +1,37 @@
+rows: 6
+titel: "&7▷ Select Item"
+item-display:
+  name: "&#00ADFC&l%item%"
+  lore:
+    - "&7[ɪᴛᴇᴍ&7]"
+    - ""
+    - "&#00ADFCOverview:"
+    - "&#00ADFC| &fBase Price: &#aaff00&l%currency%%price%"
+    - "&#00ADFC| &fCategory: &#00ADFC%type%"
+    - "&#00ADFC| &fEnchantable: %enchantable%"
+    - ""
+    - "&#EEC619▷ &l&nCLICK&r &#EEC619to select"
+previous-page:
+  enabled: true
+  titel: "&#FF0000&lPREVIOUS PAGE"
+  slot: 45
+  item: RED_STAINED_GLASS_PANE
+  lore: ["&7Page %current_page% / %max_pages%"]
+cancel:
+  enabled: true
+  titel: "&#FF0000&lCANCEL"
+  slot: 48
+  item: BARRIER
+  lore: ["&7Return without selecting"]
+search:
+  enabled: true
+  titel: "&#FF9832&lSEARCH ITEM"
+  slot: 50
+  item: ANVIL
+  lore: ["&7Current Filter: %query%","&eLeft-click to search","&eRight-click to reset"]
+next-page:
+  enabled: true
+  titel: "&#aeff03&lNEXT PAGE"
+  slot: 53
+  item: LIME_STAINED_GLASS_PANE
+  lore: ["&7Page %current_page% / %max_pages%"]
