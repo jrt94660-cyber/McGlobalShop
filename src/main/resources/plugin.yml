@@ -1,5 +1,5 @@
 name: McGlobalShop
-version: 1.0.0
+version: 1.0-SNAPSHOT
 main: com.manilamc.globalshop.McGlobalShop
 api-version: '1.21'
 folia-supported: false
