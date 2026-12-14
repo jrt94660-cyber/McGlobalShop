@@ -1,0 +1,8 @@
+enabled: true
+sounds:
+  click: {sound: UI_BUTTON_CLICK, volume: 1.0, pitch: 1.0}
+  purchase-success: {sound: ENTITY_PLAYER_LEVELUP, volume: 1.0, pitch: 1.2}
+  purchase-fail: {sound: ENTITY_VILLAGER_NO, volume: 1.0, pitch: 1.0}
+  item-added: {sound: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 1.0, pitch: 1.0}
+  item-deleted: {sound: BLOCK_LAVA_EXTINGUISH, volume: 1.0, pitch: 1.0}
+  page-change: {sound: ITEM_BOOK_PAGE_TURN, volume: 1.0, pitch: 1.0}
