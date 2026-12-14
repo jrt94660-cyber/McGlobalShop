@@ -1,6 +1,6 @@
-name: ManilaMCQuickBuy
+name: McGlobalShop
 version: 1.0.0
-main: com.manilamc.quickbuy.ManilaMCQuickBuy
+main: com.manilamc.quickbuy.McGlobalShop
 api-version: '1.21'
 author: ManilaMC
 depend: [Vault]
@@ -13,11 +13,11 @@ commands:
   shop:
     description: Open ManilaMC QuickBuy
 permissions:
-  manilaquickbuy.use:
+  mcglobalshop.use:
     default: true
-  manilaquickbuy.admin:
+  mcglobalshop.admin:
     default: op
-  manilaquickbuy.editor:
+  mcglobalshop.editor:
     default: op
-  manilaquickbuy.bypass:
+  mcglobalshop.bypass:
     default: op
