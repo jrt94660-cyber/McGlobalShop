@@ -147,7 +147,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         try { prices.save(priceFile); } catch(Exception ex) { getLogger().warning("Could not save prices.yml: "+ex.getMessage()); }
     }
     private double unitPrice(ItemStack item) {
-        double base=currentPrices.getOrDefault(item.getType(),basePrices.getOrDefault(item.getType(),25d));
+        double base=currentPrices.getOrDefault(item.getType(),basePrices.getOrDefault(item.getType(),getConfig().getDouble("pricing.default-item-price",50d)));
         if(item.getItemMeta()!=null && item.getItemMeta().hasEnchants()) {
             ConfigurationSection custom=enchantGui.getConfigurationSection("enchantment-pricing.custom-prices-per-level");
             for(var e:item.getEnchantments().entrySet()) {
