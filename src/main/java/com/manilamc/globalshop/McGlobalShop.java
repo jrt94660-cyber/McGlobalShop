@@ -171,10 +171,157 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         basePrices.clear(); currentPrices.clear();
         for(String key:prices.getKeys(false)) {
             Material m=Material.matchMaterial(key);
-            if(m==null) continue;
-            double base=prices.getDouble(key+".base-price",25);
-            basePrices.put(m,base); currentPrices.put(m,prices.getDouble(key+".current-price",base));
+            if(m==null || !m.isItem() || m.isAir()) continue;
+            double base=prices.getDouble(key+".base-price", estimateBasePrice(m));
+            basePrices.put(m,base);
+            currentPrices.put(m,prices.getDouble(key+".current-price",base));
         }
+
+        // Populate every item material exposed by the server API. This makes the
+        // generated prices.yml complete for the exact Minecraft/Paper version in use,
+        // including materials introduced after this plugin was compiled.
+        int added=0;
+        for(Material material:Material.values()) {
+            if(!material.isItem() || material.isAir() || material.name().startsWith("LEGACY_")) continue;
+            if(!basePrices.containsKey(material)) {
+                double price=estimateBasePrice(material);
+                basePrices.put(material,price);
+                currentPrices.put(material,price);
+                added++;
+            }
+        }
+        savePrices();
+        getLogger().info("Loaded individual prices for "+basePrices.size()+" item materials; generated "+added+" missing entries for this server version.");
+    }
+
+    private double estimateBasePrice(Material material) {
+        String n=material.name();
+
+        // High-value progression and structure/boss rewards.
+        return switch(n) {
+            case "DRAGON_EGG" -> 250000.0;
+            case "NETHER_STAR" -> 85000.0;
+            case "BEACON" -> 120000.0;
+            case "ELYTRA" -> 45000.0;
+            case "NETHERITE_BLOCK" -> 324000.0;
+            case "NETHERITE_INGOT" -> 36000.0;
+            case "NETHERITE_SCRAP", "ANCIENT_DEBRIS" -> 9000.0;
+            case "HEAVY_CORE" -> 45000.0;
+            case "MACE" -> 65000.0;
+            case "TOTEM_OF_UNDYING" -> 12500.0;
+            case "SHULKER_SHELL" -> 6500.0;
+            case "SHULKER_BOX" -> 15000.0;
+            case "WITHER_SKELETON_SKULL" -> 9000.0;
+            case "DRAGON_BREATH" -> 3500.0;
+            case "TRIDENT" -> 18000.0;
+            case "HEART_OF_THE_SEA" -> 9000.0;
+            case "CONDUIT" -> 16000.0;
+            case "ENCHANTED_GOLDEN_APPLE" -> 22000.0;
+            case "DIAMOND" -> 4500.0;
+            case "DIAMOND_BLOCK" -> 40500.0;
+            case "EMERALD" -> 1600.0;
+            case "EMERALD_BLOCK" -> 14500.0;
+            case "GOLD_INGOT" -> 650.0;
+            case "IRON_INGOT" -> 420.0;
+            case "COPPER_INGOT" -> 220.0;
+            case "BAMBOO" -> 450.0;
+            case "BLAZE_ROD" -> 1800.0;
+            case "BLAZE_POWDER" -> 1000.0;
+            case "ENDER_PEARL" -> 1200.0;
+            case "GHAST_TEAR" -> 2600.0;
+            case "SLIME_BALL" -> 450.0;
+            case "GUNPOWDER" -> 500.0;
+            case "BREEZE_ROD" -> 3500.0;
+            case "WIND_CHARGE" -> 900.0;
+            case "ECHO_SHARD" -> 8000.0;
+            case "RECOVERY_COMPASS" -> 14000.0;
+            case "OMINOUS_BOTTLE" -> 5000.0;
+            case "TRIAL_KEY" -> 4500.0;
+            case "OMINOUS_TRIAL_KEY" -> 12000.0;
+            case "MUSIC_DISC_PIGSTEP", "MUSIC_DISC_RELIC", "MUSIC_DISC_CREATOR_MUSIC_BOX" -> 18000.0;
+            default -> estimateByCategory(n,material);
+        };
+    }
+
+    private double estimateByCategory(String n, Material material) {
+        if(n.contains("SPAWN_EGG")) return 25000.0;
+        if(n.contains("NETHERITE_UPGRADE")) return 65000.0;
+        if(n.contains("SMITHING_TEMPLATE")) return 18000.0;
+        if(n.contains("ARMOR_TRIM")) return 18000.0;
+        if(n.contains("BANNER_PATTERN")) return 10000.0;
+        if(n.startsWith("MUSIC_DISC_")) return 1600.0;
+        if(n.contains("SPAWNER")) return 50000.0;
+        if(n.contains("ORE")) {
+            if(n.contains("DIAMOND") || n.contains("EMERALD")) return 5000.0;
+            if(n.contains("ANCIENT")) return 8500.0;
+            if(n.contains("GOLD")) return 900.0;
+            if(n.contains("IRON")) return 500.0;
+            if(n.contains("COPPER")) return 300.0;
+            return 350.0;
+        }
+        if(n.contains("NETHERITE")) return 36000.0;
+        if(n.contains("DIAMOND")) return 4500.0;
+        if(n.contains("EMERALD")) return 1600.0;
+        if(n.contains("GOLD")) return 650.0;
+        if(n.contains("IRON")) return 420.0;
+        if(n.contains("COPPER")) return 220.0;
+        if(n.contains("AMETHYST")) return 500.0;
+        if(n.contains("PRISMARINE") || n.contains("SEA_LANTERN")) return 1200.0;
+        if(n.contains("END_CRYSTAL")) return 3000.0;
+        if(n.contains("OBSIDIAN")) return 650.0;
+        if(n.contains("QUARTZ")) return 240.0;
+        if(n.contains("REDSTONE")) return 160.0;
+        if(n.contains("LAPIS")) return 220.0;
+        if(n.contains("COAL")) return 120.0;
+        if(n.contains("LOG") || n.contains("WOOD") || n.contains("STEM") || n.contains("HYPHAE")) return 65.0;
+        if(n.contains("PLANKS")) return 45.0;
+        if(n.contains("SAPLING") || n.contains("PROPAGULE")) return 75.0;
+        if(n.contains("LEAVES")) return 35.0;
+        if(n.contains("FLOWER") || n.contains("TULIP") || n.contains("BLOSSOM") || n.contains("BUSH")) return 120.0;
+        if(n.contains("MUSHROOM")) return 100.0;
+        if(n.contains("WOOL") || n.contains("CARPET")) return 180.0;
+        if(n.contains("CONCRETE") || n.contains("TERRACOTTA") || n.contains("GLAZED")) return 160.0;
+        if(n.contains("STAIRS") || n.contains("SLAB") || n.contains("WALL") || n.contains("FENCE")
+                || n.contains("DOOR") || n.contains("TRAPDOOR") || n.contains("BUTTON")
+                || n.contains("PRESSURE_PLATE") || n.contains("SIGN")) return 80.0;
+        if(n.contains("BED")) return 250.0;
+        if(n.contains("ARMOR") || n.contains("HELMET") || n.contains("CHESTPLATE")
+                || n.contains("LEGGINGS") || n.contains("BOOTS")) {
+            if(n.contains("NETHERITE")) return 30000.0;
+            if(n.contains("DIAMOND")) return 18000.0;
+            if(n.contains("IRON")) return 3500.0;
+            if(n.contains("GOLD")) return 2800.0;
+            return 1200.0;
+        }
+        if(n.contains("SWORD") || n.contains("PICKAXE") || n.contains("AXE")
+                || n.contains("SHOVEL") || n.contains("HOE")) {
+            if(n.contains("NETHERITE")) return 22000.0;
+            if(n.contains("DIAMOND")) return 12000.0;
+            if(n.contains("IRON")) return 2200.0;
+            if(n.contains("GOLD")) return 1600.0;
+            return 500.0;
+        }
+        if(n.contains("RAW_")) return 280.0;
+        if(n.contains("COOKED_")) return 180.0;
+        if(n.contains("BEEF") || n.contains("PORKCHOP") || n.contains("CHICKEN")
+                || n.contains("MUTTON") || n.contains("RABBIT") || n.contains("COD")
+                || n.contains("SALMON") || n.contains("BREAD") || n.contains("POTATO")
+                || n.contains("CARROT") || n.contains("APPLE")) return 120.0;
+        if(n.contains("SKULL") || n.contains("HEAD")) return 2500.0;
+        if(n.contains("POTION") || n.contains("TIPPED_ARROW")) return 1200.0;
+        if(n.contains("BOOK")) return 900.0;
+        if(n.contains("RAIL")) return 180.0;
+        if(n.contains("MINECART")) return 600.0;
+        if(n.contains("BUCKET")) return 450.0;
+        if(n.contains("BOAT") || n.contains("CHEST_BOAT")) return 500.0;
+        if(n.contains("BANNER")) return 350.0;
+        if(n.contains("BLOCK")) return 300.0;
+        if(material.isBlock()) {
+            if(n.contains("STONE") || n.contains("DIRT") || n.contains("SAND")
+                    || n.contains("GRAVEL") || n.contains("NETHERRACK")) return 25.0;
+            return 150.0;
+        }
+        return 500.0;
     }
     private void savePrices() {
         for(var e:basePrices.entrySet()) {
