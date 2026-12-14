@@ -475,14 +475,14 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
             if(action.startsWith("buy:")) {
                 int slot=Integer.parseInt(action.substring(4)); Map<Integer,ItemStack> map=layouts.getOrDefault(id,Map.of());
                 if(deleteMode.getOrDefault(id,false)){map.remove(slot);saveLayouts();msg(p,"item-deleted",Map.of("item",pretty(clicked.getType().name()),"slot",String.valueOf(slot+1)));openMain(p);return;}
-                ItemStack buy=map.get(slot); if(buy!=null){amountItem.put(id,buy.clone());prompt(p,"amount","&eEnter amount (1-64) for "+pretty(buy.getType().name())+" or type cancel.");} return;
+                ItemStack buy=map.get(slot); if(buy!=null) purchase(p,buy.clone()); return;
             }
             if(action.startsWith("control:")) {
                 String c=action.substring(8);
                 switch(c) {
                     case "delete-mode" -> {deleteMode.put(id,!deleteMode.getOrDefault(id,false));msg(p,deleteMode.get(id)?"delete-mode-enabled":"delete-mode-disabled",Map.of());openMain(p);}
                     case "sort" -> {Map<Integer,ItemStack> map=layouts.get(id); if(map!=null){List<ItemStack> list=new ArrayList<>(map.values());list.sort(Comparator.comparing(x->x.getType().name()));map.clear();for(int i=0;i<list.size()&&i<slotLimit(p);i++)map.put(i,list.get(i));saveLayouts();}msg(p,"sorted",Map.of());openMain(p);}
-                    case "search" -> { if(e.isRightClick()) { selectionSearch.put(id,""); openMain(p); } else prompt(p,"search-main","&eType an item name to filter your shop, or cancel."); }
+                    case "search" -> { if(e.isRightClick()) { mainSearch.put(id,""); openMain(p); } else openSearchDialog(p,true); }
                     case "refresh" -> openMain(p);
                     case "auction-house" -> {String cmd=mainGui.getString("auction-house.command","ah");p.closeInventory();p.performCommand(cmd);}
                     default -> { }
@@ -495,7 +495,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
                 case "prev-select" -> {selectionPage.put(id,Math.max(0,selectionPage.getOrDefault(id,0)-1));renderSelection(p);}
                 case "next-select" -> {selectionPage.put(id,selectionPage.getOrDefault(id,0)+1);renderSelection(p);}
                 case "cancel-select" -> openMain(p);
-                case "search-select" -> prompt(p,"search-select","&eType an item name to search, or cancel.");
+                case "search-select" -> openSearchDialog(p,false);
                 default -> { if(action.startsWith("select:")) {
                     Material m=Material.matchMaterial(action.substring(7)); if(m==null)return;
                     if(m.getMaxDurability()>0)openEnchant(p,m);
@@ -524,6 +524,9 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         }
     }
     private void saveSelectedItem(Player p,ItemStack item) {
+        openQuantityDialog(p, item);
+    }
+    private void finalizeSelectedItem(Player p,ItemStack item) {
         UUID id=p.getUniqueId(); int slot=targetSlot.getOrDefault(id,0);
         if(slot>=slotLimit(p)){msg(p,"no-permission-slot",Map.of("slot",String.valueOf(slot+1)));openMain(p);return;}
         layouts.computeIfAbsent(id,k->new HashMap<>()).put(slot,item.clone());saveLayouts();
