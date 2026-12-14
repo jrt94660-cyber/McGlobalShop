@@ -1,0 +1,36 @@
+menu:
+  title: "&8ManilaMC QuickBuy"
+  rows: 6
+  personal-slots: 45
+  allow-personal-layout: true
+  allow-search: true
+  purchase-quantities: [1, 8, 16, 32, 64]
+economy:
+  provider: VAULT
+  currency-symbol: "$"
+pricing:
+  fixed:
+    enabled: true
+  dynamic:
+    enabled: true
+    increase-per-purchase: 2.0
+    decrease-interval-minutes: 30
+    decrease-per-interval: 1.0
+    minimum-multiplier: 0.5
+    maximum-multiplier: 3.0
+storage:
+  type: SQLITE
+  file: quickbuy.db
+purchase:
+  cooldown-milliseconds: 350
+  log-transactions: true
+  refund-on-delivery-failure: true
+messages:
+  prefix: "&8[&bManilaMC&fQuickBuy&8] "
+  no-permission: "&cYou do not have permission."
+  reloaded: "&aConfiguration reloaded."
+  added: "&aAdded &f%item% &ato QuickBuy."
+  removed: "&aRemoved &f%item% &afrom QuickBuy."
+  not-found: "&cThat item is not in the catalogue."
+  insufficient-funds: "&cYou need %cost% but only have %balance%."
+  purchased: "&aPurchased &f%amount%x %item% &afor %cost%."
