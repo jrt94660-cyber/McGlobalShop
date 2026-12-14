@@ -1,9 +1,0 @@
-# Add items with /quickbuy add while holding the item.
-# Example:
-# items:
-#   diamond:
-#     material: DIAMOND
-#     price: 250.0
-#     category: mining
-#     dynamic: false
-items: {}
