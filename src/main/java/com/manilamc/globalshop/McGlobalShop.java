@@ -334,10 +334,9 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         Bukkit.getScheduler().runTask(this,()->{
             Player p=Bukkit.getPlayer(id); if(p==null)return;
             if(input.equalsIgnoreCase("cancel")) { openMain(p); return; }
-            if(mode.equals("search-main")||mode.equals("search-select")) {
-                selectionSearch.put(id,input);
-                if(mode.equals("search-main")) openMain(p); else {selectionPage.put(id,0);renderSelection(p);}
-            } else if(mode.equals("amount")) {
+            if(mode.equals("search-main")) { mainSearch.put(id,input); openMain(p); }
+            else if(mode.equals("search-select")) { selectionSearch.put(id,input); selectionPage.put(id,0); renderSelection(p); }
+            else if(mode.equals("amount")) {
                 ItemStack item=amountItem.get(id); if(item==null){openMain(p);return;}
                 try { int amount=Integer.parseInt(input); if(amount<1||amount>64)throw new NumberFormatException(); item.setAmount(amount); purchase(p,item); }
                 catch(NumberFormatException ex){msg(p,"invalid-amount",Map.of("max","64"));openMain(p);}
