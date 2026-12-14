@@ -1,0 +1,24 @@
+no-permission:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fYou do not have permission."]}}
+no-permission-slot:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fYou cannot use slot #%slot%."]}}
+reload-success:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fConfiguration, GUIs and prices reloaded successfully."]}}
+item-added:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fItem %item% (x%amount%) added to slot #%slot%."]}}
+item-deleted:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fItem %item% removed from slot #%slot%."]}}
+purchase-successful:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fPurchased %amount%x %item% for %currency%%price%."]}}
+insufficient-funds:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fYou need %currency%%price% to purchase this item."]}}
+inventory-full:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fYour inventory is full."]}}
+delete-mode-enabled:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fDelete mode enabled. Click an item to remove it."]}}
+delete-mode-disabled:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fDelete mode disabled."]}}
+sorted:
+  module: {chat: {enabled: true, message: ["&#00E5FF&lGLOBALSHOP&r&7 ▷ &fShop items sorted."]}}
+invalid-amount:
+  module: {chat: {enabled: true, message: ["&#FF0055&lGLOBALSHOP&r&7 ▷ &cInvalid amount. Enter 1-%max%."]}}
