@@ -278,10 +278,12 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
                 meta.getPersistentDataContainer().set(actionKey,PersistentDataType.STRING,"select:"+m.name()); it.setItemMeta(meta); }
             inv.setItem(i,it);
         }
+        renderingPlayer=id;
         setSelectionButton(inv,"previous-page",45,"prev-select",page,pages);
         setSelectionButton(inv,"cancel",48,"cancel-select",page,pages);
         setSelectionButton(inv,"search",50,"search-select",page,pages);
         setSelectionButton(inv,"next-page",53,"next-select",page,pages);
+        renderingPlayer=null;
         p.openInventory(inv);
     }
     private void setSelectionButton(Inventory inv,String path,int fallback,String action,int page,int pages) {
@@ -341,6 +343,15 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
             }
         });
     }
+    private boolean canFit(Player p, ItemStack item) {
+        int remaining=item.getAmount();
+        for(ItemStack stack:p.getInventory().getStorageContents()) {
+            if(stack==null || stack.getType().isAir()) remaining-=item.getMaxStackSize();
+            else if(stack.isSimilar(item)) remaining-=Math.max(0,stack.getMaxStackSize()-stack.getAmount());
+            if(remaining<=0) return true;
+        }
+        return false;
+    }
     private void purchase(Player p,ItemStack item) {
         long now=System.currentTimeMillis(), delay=getConfig().getLong("buy-cooldown-ms",50);
         if(!p.hasPermission("globalshop.bypass")&&now-cooldowns.getOrDefault(p.getUniqueId(),0L)<delay)return;
@@ -348,15 +359,21 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
         double unit=unitPrice(item), total=unit*item.getAmount();
         if(!Double.isFinite(total)||total<0)return;
         if(economy.getBalance(p)<total) { msg(p,"insufficient-funds",Map.of("currency",currency(),"price",money(total))); return; }
-        ItemStack deliver=item.clone();
         Map<Integer,ItemStack> overflow=p.getInventory().addItem(deliver);
         if(!overflow.isEmpty()) {
             for(ItemStack left:overflow.values()) p.getWorld().dropItemNaturally(p.getLocation(),left);
             if(!getConfig().getBoolean("drop-if-inventory-full",true)) { p.sendMessage(color("&cYour inventory is full.")); return; }
         }
+        ItemStack deliver=item.clone();
+        boolean allowDrop=getConfig().getBoolean("drop-if-inventory-full",true);
+        if(!allowDrop && !canFit(p,deliver)) { msg(p,"inventory-full",Map.of()); return; }
         var response=economy.withdrawPlayer(p,total);
-        if(!response.transactionSuccess()) { p.sendMessage(color("&cPayment failed; item delivery was cancelled.")); return; }
-        // Delivery is rolled back if payment fails.
+        if(!response.transactionSuccess()) { p.sendMessage(color("&cPayment failed; no items were delivered.")); return; }
+        Map<Integer,ItemStack> overflow=p.getInventory().addItem(deliver);
+        if(!overflow.isEmpty()) {
+            if(allowDrop) for(ItemStack left:overflow.values()) p.getWorld().dropItemNaturally(p.getLocation(),left);
+            else { economy.depositPlayer(p,total); p.sendMessage(color("&cDelivery failed; your payment was refunded.")); return; }
+        }
         cooldowns.put(p.getUniqueId(),now);
         if(getConfig().getBoolean("dynamic-pricing.enabled",true)) {
             double change=getConfig().getDouble("dynamic-pricing.price-change-per-trade",2);
@@ -385,7 +402,7 @@ public final class McGlobalShop extends JavaPlugin implements Listener, CommandE
                 switch(c) {
                     case "delete-mode" -> {deleteMode.put(id,!deleteMode.getOrDefault(id,false));msg(p,deleteMode.get(id)?"delete-mode-enabled":"delete-mode-disabled",Map.of());openMain(p);}
                     case "sort" -> {Map<Integer,ItemStack> map=layouts.get(id); if(map!=null){List<ItemStack> list=new ArrayList<>(map.values());list.sort(Comparator.comparing(x->x.getType().name()));map.clear();for(int i=0;i<list.size()&&i<slotLimit(p);i++)map.put(i,list.get(i));saveLayouts();}msg(p,"sorted",Map.of());openMain(p);}
-                    case "search" -> prompt(p,"search-main","&eType an item name to filter your shop, or cancel.");
+                    case "search" -> { if(e.isRightClick()) { selectionSearch.put(id,""); openMain(p); } else prompt(p,"search-main","&eType an item name to filter your shop, or cancel."); }
                     case "refresh" -> openMain(p);
                     case "auction-house" -> {String cmd=mainGui.getString("auction-house.command","ah");p.closeInventory();p.performCommand(cmd);}
                     default -> { }
