@@ -1,0 +1,23 @@
+name: ManilaMCQuickBuy
+version: 1.0.0
+main: com.manilamc.quickbuy.ManilaMCQuickBuy
+api-version: '1.21'
+author: ManilaMC
+depend: [Vault]
+softdepend: [floodgate]
+commands:
+  quickbuy:
+    description: Open and manage ManilaMC QuickBuy
+    aliases: [qb]
+    usage: /quickbuy [edit|add|remove|price|dynamic|reload|history]
+  shop:
+    description: Open ManilaMC QuickBuy
+permissions:
+  manilaquickbuy.use:
+    default: true
+  manilaquickbuy.admin:
+    default: op
+  manilaquickbuy.editor:
+    default: op
+  manilaquickbuy.bypass:
+    default: op
